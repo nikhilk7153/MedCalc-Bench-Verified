@@ -1,8 +1,17 @@
 from rounding import round_number
 
+## fix Q9 (ADD) ##
+from qt_units import qt_in_msec, heart_rate_bpm
+## fix Q9 ##
+
 def fredericia_calculator_explanation(input_variables):
-    heart_rate = input_variables["heart_rate"][0]
-    qt_interval = input_variables["qt_interval"][0]
+    ## fix Q9 (REPLACE) ##
+    # heart_rate = input_variables["heart_rate"][0]
+    # qt_interval = input_variables["qt_interval"][0]
+
+    heart_rate = heart_rate_bpm(*input_variables["heart_rate"])
+    qt_interval = qt_in_msec(*input_variables["qt_interval"])
+    ## fix Q9 ##
 
     explanation = "The corrected QT interval using the Fredericia formula is computed as  QTc = QT interval / (RR interval)**(1/3), where ** denotes an exponent, QT interval is in msec, and RR interval is given as 60/(heart rate).\n"
 
